@@ -1,0 +1,102 @@
+{
+  "academic": [
+    {
+      "title": "Máster en Ciberseguridad",
+      "institution": "Universitat Oberta de Catalunya (UOC)",
+      "startDate": "2026",
+      "endDate": "2028",
+      "status": "en_curso",
+      "description": "[TEXTO PENDIENTE: descripción del máster y expectativas.]",
+      "accent": "green"
+    },
+    {
+      "title": "Grado en Ciencia de Datos Aplicada",
+      "institution": "Universitat Oberta de Catalunya (UOC)",
+      "startDate": "2021",
+      "endDate": "2025",
+      "status": "completado",
+      "description": "Nota media: 8.40.\n\nTFG: *Criptografia per a la transició a sistemes computacionals quàntics* — Revisión divulgativa del contexto y estado de los algoritmos criptográficos para una transición segura a un mundo digital cuántico.",
+      "accent": "blue"
+    },
+    {
+      "title": "Máster en Investigación Musical",
+      "institution": "Universitat Internacional de València (VIU)",
+      "startDate": "2020",
+      "endDate": "2021",
+      "status": "completado",
+      "description": "Nota media: 8.63.\n\nTFM: *Análisis comparativo y cualitativo de las transcripciones para cuarteto de percusión de obras orquestales realizadas por János Kovacs*.",
+      "accent": "purple"
+    },
+    {
+      "title": "Titulación Superior de Música en Interpretación de Percusión",
+      "institution": "Conservatorio Superior de Música de Canarias (CSMC), Santa Cruz de Tenerife",
+      "startDate": "2015",
+      "endDate": "2020",
+      "status": "completado",
+      "description": "Nota media: 8.06.\n\nTFG: *Estudio comparativo y cualitativo de la transcripción de Pájaro de Fuego (I. Stravinsky) para cuarteto de láminas realizado por János Kovacs* — Análisis de las capacidades de un cuarteto de percusión para asumir discursos musicales orquestales.",
+      "accent": "purple"
+    },
+    {
+      "title": "Grado en Física",
+      "institution": "Universitat de València / UNED",
+      "startDate": "2014",
+      "endDate": "2016",
+      "status": "no_terminado",
+      "description": "Estudios no finalizados.",
+      "accent": "blue"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Fabric Data Engineer Associate (DP-700)",
+      "institution": "Microsoft",
+      "date": "En curso",
+      "accent": "blue"
+    },
+    {
+      "title": "Professional Scrum Master II (PSM II)",
+      "institution": "Scrum.org",
+      "date": "Noviembre 2025",
+      "accent": "blue"
+    },
+    {
+      "title": "Certificate in Advanced English (C1)",
+      "institution": "Cambridge",
+      "date": "Julio 2024",
+      "description": "Grade B: 199/210.",
+      "accent": "blue"
+    },
+    {
+      "title": "Nivell C1 de Valencià \"Mitjà\"",
+      "institution": "JQCV",
+      "date": "Noviembre 2013",
+      "accent": "blue"
+    }
+  ],
+  "courses": [
+    {
+      "title": "Web Penetration Tester",
+      "institution": "Hack The Box (HTB)",
+      "date": "Agosto 2025",
+      "accent": "green"
+    },
+    {
+      "title": "SOC Analyst",
+      "institution": "Hack The Box (HTB)",
+      "date": "Noviembre 2025",
+      "accent": "green"
+    },
+    {
+      "title": "IBM QRadar SIEM Foundation",
+      "institution": "IBM",
+      "date": "Mayo 2025",
+      "accent": "green"
+    },
+    {
+      "title": "Ethical Hacking",
+      "institution": "Cisco",
+      "date": "Mayo 2024",
+      "accent": "green"
+    }
+  ]
+}

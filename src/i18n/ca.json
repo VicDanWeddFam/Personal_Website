@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "Vicent Dan",
-    "description": "Enginyer de Dades i Investigador Musical. Projectes personals, experiència professional i formació acadèmica."
+    "title": "Vicent Benavent Esteve",
+    "description": "Data Engineer & Percussionista. Projectes personals, experiència professional i formació acadèmica."
   },
   "nav": {
     "home": "Inici",
@@ -14,8 +14,8 @@
   },
   "home": {
     "greeting": "[TEXTO PENDIENTE: salutació breu]",
-    "role": "Enginyer de Dades & Investigador Musical",
-    "summary": "[TEXTO PENDIENTE: 2-3 línies que sintetitzen el perfil professional, combinant la trajectòria en dades amb la formació musical i la pròxima especialització en ciberseguretat.]",
+    "role": "Data Engineer & Percussionista",
+    "summary": "La millora constant em va fer músic. Basar-me en evidències per prendre decisions em va fer enginyer de dades. Fer més humà el món digital m'acosta a la ciberseguretat.",
     "cards": {
       "experience": {
         "title": "Experiència",
@@ -33,7 +33,7 @@
   },
   "about": {
     "title": "Sobre mi",
-    "photoAlt": "[TEXTO PENDIENTE: Foto professional de Vicent Dan]",
+    "photoAlt": "Foto professional de Vicent Benavent Esteve",
     "bio_paragraph_1": "[TEXTO PENDIENTE: Primer paràgraf de presentació — formació, motivació i enfocament professional.]",
     "bio_paragraph_2": "[TEXTO PENDIENTE: Segon paràgraf — trajectòria professional en dades.]",
     "bio_paragraph_3": "[TEXTO PENDIENTE: Tercer paràgraf — trajectòria musical com a part coherent del perfil.]",
@@ -101,7 +101,7 @@
     "linkedin": "LinkedIn"
   },
   "footer": {
-    "copyright": "© {{year}} Vicent Dan. Tots els drets reservats."
+    "copyright": "© {{year}} Vicent Benavent Esteve."
   },
   "theme": {
     "toggle_dark": "Canviar a tema fosc",

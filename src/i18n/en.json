@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "Vicent Dan",
-    "description": "Data Engineer & Music Researcher. Personal projects, professional experience, and academic background."
+    "title": "Vicent Benavent Esteve",
+    "description": "Data Engineer & Percussionist. Personal projects, professional experience, and academic background."
   },
   "nav": {
     "home": "Home",
@@ -14,8 +14,8 @@
   },
   "home": {
     "greeting": "[TEXTO PENDIENTE: brief greeting]",
-    "role": "Data Engineer & Music Researcher",
-    "summary": "[TEXTO PENDIENTE: 2-3 lines summarizing the professional profile, combining a data career with musical training and upcoming cybersecurity specialization.]",
+    "role": "Data Engineer & Percussionist",
+    "summary": "Constant improvement made me a musician. Evidence-based decision-making made me a data engineer. Making the digital world more human draws me to cybersecurity.",
     "cards": {
       "experience": {
         "title": "Experience",
@@ -33,7 +33,7 @@
   },
   "about": {
     "title": "About me",
-    "photoAlt": "[TEXTO PENDIENTE: Professional photo of Vicent Dan]",
+    "photoAlt": "Professional photo of Vicent Benavent Esteve",
     "bio_paragraph_1": "[TEXTO PENDIENTE: First introductory paragraph — background, motivation, and professional approach.]",
     "bio_paragraph_2": "[TEXTO PENDIENTE: Second paragraph — professional data career.]",
     "bio_paragraph_3": "[TEXTO PENDIENTE: Third paragraph — musical background as a coherent part of the profile.]",
@@ -101,7 +101,7 @@
     "linkedin": "LinkedIn"
   },
   "footer": {
-    "copyright": "© {{year}} Vicent Dan. All rights reserved."
+    "copyright": "© {{year}} Vicent Benavent Esteve."
   },
   "theme": {
     "toggle_dark": "Switch to dark theme",
