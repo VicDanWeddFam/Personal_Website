@@ -1,0 +1,125 @@
+{
+  "site": {
+    "title": "Vicent Dan",
+    "description": "Enginyer de Dades i Investigador Musical. Projectes personals, experiència professional i formació acadèmica."
+  },
+  "nav": {
+    "home": "Inici",
+    "about": "Sobre mi",
+    "experience": "Experiència",
+    "projects": "Projectes",
+    "education": "Formació",
+    "blog": "Blog",
+    "contact": "Contacte"
+  },
+  "home": {
+    "greeting": "[TEXTO PENDIENTE: salutació breu]",
+    "role": "Enginyer de Dades & Investigador Musical",
+    "summary": "[TEXTO PENDIENTE: 2-3 línies que sintetitzen el perfil professional, combinant la trajectòria en dades amb la formació musical i la pròxima especialització en ciberseguretat.]",
+    "cards": {
+      "experience": {
+        "title": "Experiència",
+        "description": "Trajectòria professional i musical"
+      },
+      "projects": {
+        "title": "Projectes",
+        "description": "Treballs personals destacats"
+      },
+      "education": {
+        "title": "Formació",
+        "description": "Graus, màsters i cursos"
+      }
+    }
+  },
+  "about": {
+    "title": "Sobre mi",
+    "photoAlt": "[TEXTO PENDIENTE: Foto professional de Vicent Dan]",
+    "bio_paragraph_1": "[TEXTO PENDIENTE: Primer paràgraf de presentació — formació, motivació i enfocament professional.]",
+    "bio_paragraph_2": "[TEXTO PENDIENTE: Segon paràgraf — trajectòria professional en dades.]",
+    "bio_paragraph_3": "[TEXTO PENDIENTE: Tercer paràgraf — trajectòria musical com a part coherent del perfil.]",
+    "bio_paragraph_4": "[TEXTO PENDIENTE: Quart paràgraf — pròxims passos (màster en ciberseguretat) i objectius.]",
+    "tech_stack_title": "Tecnologies i eines",
+    "technologies": [
+      "Python", "SQL", "Pandas", "NumPy", "Scikit-learn",
+      "TensorFlow", "PyTorch", "Spark", "Docker", "Git",
+      "Airflow", "dbt", "Power BI", "Tableau", "AWS"
+    ]
+  },
+  "experience": {
+    "title": "Experiència",
+    "professional_section": "Experiència professional",
+    "music_section": "Experiència musical",
+    "no_items": "[TEXTO PENDIENTE: missatge quan no hi ha entrades]"
+  },
+  "projects": {
+    "title": "Projectes personals",
+    "view_repo": "Repositori",
+    "view_demo": "Demo en viu",
+    "no_items": "[TEXTO PENDIENTE: missatge quan no hi ha projectes]"
+  },
+  "education": {
+    "title": "Formació acadèmica, certificacions i cursos",
+    "academic_section": "Formació acadèmica",
+    "certifications_section": "Certificacions",
+    "courses_section": "Cursos",
+    "no_items": "[TEXTO PENDIENTE: missatge quan no hi ha entrades]"
+  },
+  "blog": {
+    "title": "Blog",
+    "reading_time": "{{minutes}} min de lectura",
+    "no_posts": "[TEXTO PENDIENTE: No hi ha articles publicats encara.]",
+    "previous_post": "← Anterior",
+    "next_post": "Següent →",
+    "not_available_in_lang": "[TEXTO PENDIENTE: Aquest article no està disponible en valencià/català. Pots llegir-lo en {{availableLang}}.]"
+  },
+  "contact": {
+    "title": "Contacte",
+    "intro": "[TEXTO PENDIENTE: text breu introductori convidant a contactar.]",
+    "form": {
+      "name": "Nom",
+      "name_placeholder": "El teu nom",
+      "email": "Email",
+      "email_placeholder": "tu@email.com",
+      "subject": "Assumpte",
+      "subject_placeholder": "De què vols parlar?",
+      "message": "Missatge",
+      "message_placeholder": "Escriu el teu missatge ací...",
+      "submit": "Enviar missatge",
+      "submitting": "Enviant...",
+      "success": "Missatge enviat! Gràcies per contactar. Et respondré el més prompte possible.",
+      "error": "Hi ha hagut un error en enviar el missatge. Per favor, torna a intentar-ho o escriu-me directament al meu email.",
+      "validation": {
+        "name_required": "El nom és obligatori.",
+        "email_required": "L'email és obligatori.",
+        "email_invalid": "Introdueix un email vàlid.",
+        "subject_required": "L'assumpte és obligatori.",
+        "message_required": "El missatge és obligatori."
+      }
+    },
+    "direct_contact": "Contacte directe",
+    "email": "Email",
+    "linkedin": "LinkedIn"
+  },
+  "footer": {
+    "copyright": "© {{year}} Vicent Dan. Tots els drets reservats."
+  },
+  "theme": {
+    "toggle_dark": "Canviar a tema fosc",
+    "toggle_light": "Canviar a tema clar"
+  },
+  "language": {
+    "es": "Español",
+    "en": "English",
+    "ca": "Valencià/Català"
+  },
+  "ui": {
+    "skip_to_content": "Saltar al contingut principal",
+    "menu_open": "Obrir menú",
+    "menu_close": "Tancar menú"
+  },
+  "404": {
+    "title": "Pàgina no trobada",
+    "message": "[TEXTO PENDIENTE: La pàgina que busques no existeix o ha sigut moguda.]",
+    "back_home": "Tornar a l'inici"
+  }
+}

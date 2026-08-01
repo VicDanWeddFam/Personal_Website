@@ -1,0 +1,82 @@
+---
+/**
+ * 404.astro — Página de error 404 (no encontrada).
+ *
+ * Se muestra cuando la ruta no coincide con ninguna página.
+ * Detecta el idioma desde la URL para mostrar el texto correcto.
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getDictionary, getLocaleFromPath, getTranslatedPath, type Locale } from "@i18n/utils";
+
+const locale = getLocaleFromPath(Astro.url.pathname);
+const t = getDictionary(locale);
+const homePath = getTranslatedPath("/", locale);
+---
+
+<BaseLayout
+  title={t["404"].title}
+  description={t["404"].message}
+  locale={locale}
+  canonicalURL={new URL(Astro.url.pathname, Astro.site).href}
+>
+  <section class="not-found">
+    <div class="container-site">
+      <p class="not-found-code">404</p>
+      <h1>{t["404"].title}</h1>
+      <p class="not-found-message">{t["404"].message}</p>
+      <a href={homePath} class="not-found-link">
+        {t["404"].back_home}
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding: var(--space-2xl) 0;
+    text-align: center;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .not-found-code {
+    font-family: var(--font-mono);
+    font-size: clamp(4rem, 8vw, 8rem);
+    font-weight: var(--font-bold);
+    color: var(--border);
+    margin: 0 0 var(--space-md);
+    line-height: 1;
+  }
+
+  .not-found h1 {
+    margin-bottom: var(--space-md);
+  }
+
+  .not-found-message {
+    color: var(--text-muted);
+    margin: 0 auto var(--space-lg);
+  }
+
+  .not-found-link {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-lg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    transition: border-color var(--transition-fast),
+                background-color var(--transition-fast);
+  }
+
+  .not-found-link:hover {
+    border-color: var(--accent-blue);
+    background-color: color-mix(in srgb, var(--accent-blue) 10%, transparent);
+    text-decoration: none;
+  }
+</style>

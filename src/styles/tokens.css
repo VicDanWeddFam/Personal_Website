@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Design Tokens — Paleta de colores, tipografía, espaciado, sombras
+   ==========================================================================
+   Definidos como custom properties en :root. El tema oscuro es el default.
+   El tema claro se aplica con [data-theme="light"].
+   La transición de color es global y breve para evitar parpadeo.
+   ========================================================================== */
+
+:root {
+  /* ─── Tema oscuro (por defecto) ─────────────────────────── */
+  --bg:            #0B0E13;
+  --surface:       #131820;
+  --border:        #232B36;
+  --text:          #E6EAF0;
+  --text-muted:    #98A2B3;
+
+  /* Acentos — mismos en ambos temas (ajustados para contraste) */
+  --accent-blue:   #4C8DFF;
+  --accent-green:  #3FBF8F;
+  --accent-purple: #9B7DF0;
+
+  /* Acentos con opacidad para fondos de etiquetas */
+  --accent-blue-bg:   rgba(76, 141, 255, 0.12);
+  --accent-green-bg:  rgba(63, 191, 143, 0.12);
+  --accent-purple-bg: rgba(155, 125, 240, 0.12);
+
+  /* Gradiente de acento — uso muy restringido */
+  --accent-gradient: linear-gradient(
+    135deg,
+    var(--accent-blue),
+    var(--accent-purple),
+    var(--accent-green)
+  );
+
+  /* ─── Tipografía ────────────────────────────────────────── */
+  --font-display:  "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body:     "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:     "JetBrains Mono", ui-monospace, monospace;
+
+  /* Escala tipográfica fluida con clamp() */
+  --text-xs:   clamp(0.69rem, 0.07vw + 0.66rem, 0.75rem);
+  --text-sm:   clamp(0.83rem, 0.13vw + 0.78rem, 0.875rem);
+  --text-base: clamp(1rem, 0.22vw + 0.91rem, 1.125rem);
+  --text-lg:   clamp(1.2rem, 0.35vw + 1.06rem, 1.4rem);
+  --text-xl:   clamp(1.44rem, 0.53vw + 1.22rem, 1.75rem);
+  --text-2xl:  clamp(1.73rem, 0.79vw + 1.41rem, 2.19rem);
+  --text-3xl:  clamp(2.07rem, 1.13vw + 1.63rem, 2.74rem);
+  --text-4xl:  clamp(2.49rem, 1.61vw + 1.85rem, 3.42rem);
+
+  /* Pesos tipográficos */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* ─── Espaciado ─────────────────────────────────────────── */
+  --space-xs:  clamp(0.25rem, 0.1vw + 0.2rem, 0.5rem);
+  --space-sm:  clamp(0.5rem, 0.2vw + 0.4rem, 0.75rem);
+  --space-md:  clamp(1rem, 0.4vw + 0.8rem, 1.5rem);
+  --space-lg:  clamp(1.5rem, 0.8vw + 1.1rem, 2.5rem);
+  --space-xl:  clamp(2rem, 1.2vw + 1.4rem, 4rem);
+  --space-2xl: clamp(3rem, 2vw + 1.8rem, 6rem);
+
+  /* ─── Bordes y sombras ──────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+  /* ─── Transiciones ──────────────────────────────────────── */
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 500ms ease;
+
+  /* ─── Layout ────────────────────────────────────────────── */
+  --content-max-width: 72rem;   /* 1152px — ancho máximo de contenido */
+  --text-line-width: 65ch;      /* ancho de línea de lectura (~65 caracteres) */
+  --navbar-height: 3.5rem;      /* 56px — altura de la navbar */
+}
+
+/* ─── Tema claro ─────────────────────────────────────────────
+   Se activa con data-theme="light" en el <html>.
+   Los acentos se oscurecen para mantener contraste ≥ 4.5:1 sobre fondo claro.
+   ========================================================================== */
+[data-theme="light"] {
+  --bg:            #F5F6F8;
+  --surface:       #FFFFFF;
+  --border:        #D1D5DC;
+  --text:          #1A1E26;
+  --text-muted:    #546078;
+
+  --accent-blue:   #2563D0;
+  --accent-green:  #1E784C;
+  --accent-purple: #7350C8;
+
+  --accent-blue-bg:   rgba(37, 99, 208, 0.10);
+  --accent-green-bg:  rgba(30, 120, 76, 0.10);
+  --accent-purple-bg: rgba(115, 80, 200, 0.10);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ─── Transición global de tema ──────────────────────────────
+   Solo transicionamos color y background-color, no todas las props.
+   Duración breve (300ms) para que el cambio de tema sea fluido
+   pero sin animar cada elemento por separado.
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  transition: background-color var(--transition-base),
+              color var(--transition-base),
+              border-color var(--transition-base);
+}
+
+/* Reducir transiciones en prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

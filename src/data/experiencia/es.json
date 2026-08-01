@@ -1,0 +1,32 @@
+[
+  {
+    "role": "[TEXTO PENDIENTE: cargo profesional]",
+    "company": "[TEXTO PENDIENTE: empresa/organización]",
+    "startDate": "[TEXTO PENDIENTE: fecha inicio, ej: 2024]",
+    "endDate": "[TEXTO PENDIENTE: fecha fin o 'Actualidad']",
+    "description": "[TEXTO PENDIENTE: descripción detallada de responsabilidades y logros. Se mostrará desplegable en acordeón.]",
+    "category": "profesional",
+    "tags": ["[TEXTO PENDIENTE: Python]", "[TEXTO PENDIENTE: Spark]"],
+    "accent": "blue"
+  },
+  {
+    "role": "[TEXTO PENDIENTE: segundo cargo profesional]",
+    "company": "[TEXTO PENDIENTE: empresa]",
+    "startDate": "[TEXTO PENDIENTE: 2022]",
+    "endDate": "[TEXTO PENDIENTE: 2024]",
+    "description": "[TEXTO PENDIENTE: descripción detallada.]",
+    "category": "profesional",
+    "tags": ["[TEXTO PENDIENTE: SQL]", "[TEXTO PENDIENTE: Power BI]"],
+    "accent": "blue"
+  },
+  {
+    "role": "Intérprete de Percusión",
+    "company": "[TEXTO PENDIENTE: orquesta/conservatorio/agrupación]",
+    "startDate": "[TEXTO PENDIENTE: 2020]",
+    "endDate": "[TEXTO PENDIENTE: 2023]",
+    "description": "[TEXTO PENDIENTE: descripción de la actividad musical, repertorio, contexto.]",
+    "category": "musical",
+    "tags": ["Percusión", "[TEXTO PENDIENTE: Música clásica/contemporánea]"],
+    "accent": "purple"
+  }
+]

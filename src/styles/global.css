@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Global Styles — Estilos base que aplican a todo el sitio
+   ==========================================================================
+   Importa tokens.css y define los estilos globales usando Tailwind.
+   ========================================================================== */
+
+/* ─── Fontsource (self-hosted, sin llamadas a Google) ───────
+   Solo cargamos los pesos que realmente usamos para minimizar el bundle.
+   ========================================================================== */
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* ─── Tailwind v4 ─────────────────────────────────────────── */
+@import "tailwindcss";
+
+/* ─── Estilos base ────────────────────────────────────────── */
+@layer base {
+  html {
+    /* Scroll suave (se respeta prefers-reduced-motion) */
+    scroll-behavior: smooth;
+
+    /* Fondo y texto por defecto desde los tokens */
+    background-color: var(--bg);
+    color: var(--text);
+
+    /* Fuente base: Inter para cuerpo */
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.7;
+
+    /* Optimización de renderizado de fuentes */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* La navbar es sticky, así que compensamos el scroll */
+  body {
+    padding-top: var(--navbar-height);
+  }
+
+  /* ─── Jerarquía de headings ─────────────────────────────── */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: var(--font-semibold);
+    line-height: 1.25;
+    color: var(--text);
+  }
+
+  h1 { font-size: var(--text-3xl); }
+  h2 { font-size: var(--text-2xl); }
+  h3 { font-size: var(--text-xl); }
+  h4 { font-size: var(--text-lg); }
+
+  /* ─── Enlaces ───────────────────────────────────────────── */
+  a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* ─── Párrafos de lectura ─────────────────────────────────
+     Limitamos el ancho a ~65 caracteres para legibilidad óptima.
+     ========================================================= */
+  p, li {
+    max-width: var(--text-line-width);
+  }
+
+  /* ─── Selección de texto ────────────────────────────────── */
+  ::selection {
+    background-color: var(--accent-blue);
+    color: var(--bg);
+  }
+
+  /* ─── Focus visible ───────────────────────────────────────
+     Mantenemos el outline para accesibilidad con un estilo visible.
+     No uses outline: none sin alternativa.
+     ========================================================= */
+  :focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
+
+  /* ─── Scrollbar sutil ───────────────────────────────────── */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
+
+/* ─── Utilidades ────────────────────────────────────────────
+   Clases utilitarias que complementan Tailwind con nuestros tokens.
+   ========================================================================== */
+@utility text-line {
+  max-width: var(--text-line-width);
+}
+
+@utility container-site {
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+@utility gradient-text {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ─── Animaciones ───────────────────────────────────────────
+   Definiciones de keyframes para usar con Tailwind.
+   ========================================================================== */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@theme {
+  --animate-fade-in-up: fade-in-up 400ms ease forwards;
+  --animate-fade-in: fade-in 300ms ease forwards;
+}
+
+/* ─── Respetar prefers-reduced-motion ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "site": {
+    "title": "Vicent Dan",
+    "description": "Data Engineer & Music Researcher. Personal projects, professional experience, and academic background."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "education": "Education",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "home": {
+    "greeting": "[TEXTO PENDIENTE: brief greeting]",
+    "role": "Data Engineer & Music Researcher",
+    "summary": "[TEXTO PENDIENTE: 2-3 lines summarizing the professional profile, combining a data career with musical training and upcoming cybersecurity specialization.]",
+    "cards": {
+      "experience": {
+        "title": "Experience",
+        "description": "Professional and musical career"
+      },
+      "projects": {
+        "title": "Projects",
+        "description": "Featured personal work"
+      },
+      "education": {
+        "title": "Education",
+        "description": "Degrees, master's, and courses"
+      }
+    }
+  },
+  "about": {
+    "title": "About me",
+    "photoAlt": "[TEXTO PENDIENTE: Professional photo of Vicent Dan]",
+    "bio_paragraph_1": "[TEXTO PENDIENTE: First introductory paragraph — background, motivation, and professional approach.]",
+    "bio_paragraph_2": "[TEXTO PENDIENTE: Second paragraph — professional data career.]",
+    "bio_paragraph_3": "[TEXTO PENDIENTE: Third paragraph — musical background as a coherent part of the profile.]",
+    "bio_paragraph_4": "[TEXTO PENDIENTE: Fourth paragraph — next steps (master's in cybersecurity) and goals.]",
+    "tech_stack_title": "Technologies and tools",
+    "technologies": [
+      "Python", "SQL", "Pandas", "NumPy", "Scikit-learn",
+      "TensorFlow", "PyTorch", "Spark", "Docker", "Git",
+      "Airflow", "dbt", "Power BI", "Tableau", "AWS"
+    ]
+  },
+  "experience": {
+    "title": "Experience",
+    "professional_section": "Professional experience",
+    "music_section": "Musical experience",
+    "no_items": "[TEXTO PENDIENTE: message when there are no entries]"
+  },
+  "projects": {
+    "title": "Personal projects",
+    "view_repo": "Repository",
+    "view_demo": "Live demo",
+    "no_items": "[TEXTO PENDIENTE: message when there are no projects]"
+  },
+  "education": {
+    "title": "Education, certifications, and courses",
+    "academic_section": "Academic education",
+    "certifications_section": "Certifications",
+    "courses_section": "Courses",
+    "no_items": "[TEXTO PENDIENTE: message when there are no entries]"
+  },
+  "blog": {
+    "title": "Blog",
+    "reading_time": "{{minutes}} min read",
+    "no_posts": "[TEXTO PENDIENTE: No articles published yet.]",
+    "previous_post": "← Previous",
+    "next_post": "Next →",
+    "not_available_in_lang": "[TEXTO PENDIENTE: This article is not available in English. You can read it in {{availableLang}}.]"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "[TEXTO PENDIENTE: brief introductory text inviting contact.]",
+    "form": {
+      "name": "Name",
+      "name_placeholder": "Your name",
+      "email": "Email",
+      "email_placeholder": "you@email.com",
+      "subject": "Subject",
+      "subject_placeholder": "What do you want to talk about?",
+      "message": "Message",
+      "message_placeholder": "Write your message here...",
+      "submit": "Send message",
+      "submitting": "Sending...",
+      "success": "Message sent! Thank you for reaching out. I'll get back to you as soon as possible.",
+      "error": "There was an error sending the message. Please try again or email me directly.",
+      "validation": {
+        "name_required": "Name is required.",
+        "email_required": "Email is required.",
+        "email_invalid": "Please enter a valid email.",
+        "subject_required": "Subject is required.",
+        "message_required": "Message is required."
+      }
+    },
+    "direct_contact": "Direct contact",
+    "email": "Email",
+    "linkedin": "LinkedIn"
+  },
+  "footer": {
+    "copyright": "© {{year}} Vicent Dan. All rights reserved."
+  },
+  "theme": {
+    "toggle_dark": "Switch to dark theme",
+    "toggle_light": "Switch to light theme"
+  },
+  "language": {
+    "es": "Español",
+    "en": "English",
+    "ca": "Valencià/Català"
+  },
+  "ui": {
+    "skip_to_content": "Skip to main content",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu"
+  },
+  "404": {
+    "title": "Page not found",
+    "message": "[TEXTO PENDIENTE: The page you're looking for doesn't exist or has been moved.]",
+    "back_home": "Back to home"
+  }
+}

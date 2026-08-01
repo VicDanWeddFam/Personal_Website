@@ -1,0 +1,151 @@
+---
+/**
+ * BaseLayout.astro — Layout raíz de toda la web.
+ *
+ * Responsabilidades:
+ * - Estructura HTML base (<html>, <head>, <body>)
+ * - Script inline anti-FOUC para el tema (antes de pintar)
+ * - Carga de estilos globales y fuentes
+ * - Skip-to-content para accesibilidad
+ * - Navbar y Footer comunes
+ * - View Transitions API de Astro
+ *
+ * Props:
+ * @param {string} title - Título de la página (se usa en <title> y OG)
+ * @param {string} description - Meta description
+ * @param {string} locale - Código de idioma ('es', 'en', 'ca')
+ * @param {string} canonicalURL - URL canónica de la página
+ * @param {object} alternateLinks - Enlaces hreflang alternativos
+ */
+
+import "@styles/global.css";
+import Navbar from "@components/layout/Navbar.astro";
+import Footer from "@components/layout/Footer.astro";
+import type { Locale } from "@i18n/utils";
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  canonicalURL: string;
+  alternateLinks?: { lang: string; href: string }[];
+  ogImage?: string;
+}
+
+const {
+  title,
+  description,
+  locale,
+  canonicalURL,
+  alternateLinks = [],
+  ogImage = "/og-default.png",
+} = Astro.props;
+
+// Construir lista de hreflang con x-default
+const allAlternates = [
+  ...alternateLinks,
+  // x-default apunta a la versión en español (sin prefijo)
+  { lang: "x-default", href: canonicalURL.replace(/^\/(en|ca)\//, "/") },
+];
+---
+
+<!doctype html>
+<html lang="{locale}" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO básico -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- hreflang para SEO multilingüe -->
+    {
+      allAlternates.map((alt) => (
+        <link rel="alternate" hreflang={alt.lang} href={alt.href} />
+      ))
+    }
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Preload de fuentes críticas (solo los pesos que se usan en el Hero) -->
+    <!--
+      Descomenta esto cuando necesites optimizar la carga de fuentes:
+      <link rel="preload" href="/fonts/..." as="font" type="font/woff2" crossorigin />
+    -->
+
+    <!--
+      Script inline anti-FOUC: aplica el tema ANTES de que el navegador
+      pinte el primer píxel. Lee localStorage y prefers-color-scheme.
+      Se ejecuta sincrónicamente en el <head>, bloqueando el render
+      el mínimo imprescindible.
+    -->
+    <script is:inline>
+      (function () {
+        const saved = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        // Si hay preferencia guardada, úsala. Si no, usa la del sistema.
+        const theme = saved || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+
+    <!-- View Transitions API de Astro — fundido cruzado entre páginas -->
+    <meta name="astro-view-transitions-enabled" content="true" />
+    <meta name="astro-view-transitions-fallback" content="animate" />
+  </head>
+
+  <body>
+    <!-- Enlace de accesibilidad: saltar al contenido principal -->
+    <a href="#main-content" class="skip-to-content">
+      <!-- Texto desde el diccionario (se inyecta vía slot o prop) -->
+      Saltar al contenido principal
+    </a>
+
+    <Navbar locale={locale} currentPath={Astro.url.pathname} />
+
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer locale={locale} />
+  </body>
+</html>
+
+<style is:global>
+  /* Skip-to-content: oculto hasta que recibe foco */
+  .skip-to-content {
+    position: absolute;
+    top: -100%;
+    left: var(--space-md);
+    z-index: 1000;
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--accent-blue);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    text-decoration: none;
+    transition: top var(--transition-fast);
+  }
+
+  .skip-to-content:focus {
+    top: var(--space-sm);
+  }
+</style>

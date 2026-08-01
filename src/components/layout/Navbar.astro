@@ -1,0 +1,416 @@
+---
+/**
+ * Navbar.astro — Barra de navegación fija global.
+ *
+ * Características:
+ * - Sticky en la parte superior (siempre visible)
+ * - Fondo translúcido con backdrop-blur al hacer scroll
+ * - Logo tipográfico (nombre) a la izquierda
+ * - Enlaces de navegación a la derecha
+ * - Selector de idioma (ES/EN/CA) con indicador del activo
+ * - Toggle de tema claro/oscuro
+ * - Menú hamburguesa en móvil con animación y bloqueo de scroll
+ * - Indicador de página activa (aria-current="page")
+ *
+ * Props:
+ * @param locale - Idioma actual
+ * @param currentPath - Ruta actual (Astro.url.pathname)
+ */
+
+import { getDictionary, getTranslatedPath, LANGUAGES, type Locale } from "@i18n/utils";
+import ThemeToggle from "./ThemeToggle.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const t = getDictionary(locale);
+
+// Construir enlaces de navegación con sus rutas localizadas
+const navLinks = [
+  { key: "home", href: getTranslatedPath("/", locale).replace(/\/$/, "") || "/" },
+  { key: "about", href: getTranslatedPath("/about", locale) },
+  { key: "experience", href: getTranslatedPath("/experience", locale) },
+  { key: "projects", href: getTranslatedPath("/projects", locale) },
+  { key: "education", href: getTranslatedPath("/education", locale) },
+  { key: "blog", href: getTranslatedPath("/blog", locale) },
+  { key: "contact", href: getTranslatedPath("/contact", locale) },
+];
+
+// Determinar qué enlace está activo
+function isActive(href: string): boolean {
+  if (href === "/" || href === `/${locale}`) {
+    return currentPath === "/" || currentPath === `/${locale}` || currentPath === `/${locale}/`;
+  }
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <!-- Logo tipográfico: nombre como enlace a Inicio -->
+    <a
+      href={getTranslatedPath("/", locale).replace(/\/$/, "") || "/"}
+      class="logo"
+      aria-label="Vicent Dan — Inicio"
+    >
+      Vicent Dan
+    </a>
+
+    <!-- Navegación de escritorio -->
+    <nav class="nav-desktop" aria-label="Navegación principal">
+      <ul class="nav-list">
+        {navLinks.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <li>
+              <a
+                href={link.href}
+                class="nav-link"
+                class:list={[{ active }]}
+                aria-current={active ? "page" : undefined}
+              >
+                {t.nav[link.key as keyof typeof t.nav]}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <!-- Acciones: selector de idioma + toggle de tema -->
+    <div class="nav-actions">
+      <LanguageSwitcher locale={locale} currentPath={currentPath} />
+      <ThemeToggle locale={locale} />
+    </div>
+
+    <!-- Botón hamburguesa (móvil) -->
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-label={t.ui.menu_open}
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="menu-toggle-bar"></span>
+      <span class="menu-toggle-bar"></span>
+      <span class="menu-toggle-bar"></span>
+    </button>
+  </div>
+
+  <!-- Menú móvil (pantalla completa) -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+    <nav class="mobile-nav" aria-label="Navegación móvil">
+      <ul class="mobile-nav-list">
+        {navLinks.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <li>
+              <a
+                href={link.href}
+                class="mobile-nav-link"
+                class:list={[{ active }]}
+                aria-current={active ? "page" : undefined}
+              >
+                {t.nav[link.key as keyof typeof t.nav]}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!--
+  Script para el menú hamburguesa.
+  JS vanilla mínimo: toggle de clases, bloqueo de scroll, cierre con Esc, foco atrapado.
+-->
+<script>
+  const menuToggle = document.getElementById("menu-toggle") as HTMLButtonElement;
+  const mobileMenu = document.getElementById("mobile-menu") as HTMLElement;
+  const body = document.body;
+  let isOpen = false;
+
+  function openMenu() {
+    isOpen = true;
+    mobileMenu.classList.add("is-open");
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Cerrar menú");
+    body.style.overflow = "hidden";
+
+    // Foco en el primer enlace del menú
+    const firstLink = mobileMenu.querySelector("a") as HTMLAnchorElement;
+    firstLink?.focus();
+  }
+
+  function closeMenu() {
+    isOpen = false;
+    mobileMenu.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menú");
+    body.style.overflow = "";
+
+    // Devolver foco al botón hamburguesa
+    menuToggle.focus();
+  }
+
+  menuToggle?.addEventListener("click", () => {
+    isOpen ? closeMenu() : openMenu();
+  });
+
+  // Cerrar con tecla Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isOpen) {
+      closeMenu();
+    }
+  });
+
+  // Cerrar al hacer clic en un enlace del menú móvil
+  mobileMenu?.addEventListener("click", (e) => {
+    const target = e.target as HTMLElement;
+    if (target.tagName === "A") {
+      closeMenu();
+    }
+  });
+
+  // Atrapar foco dentro del menú móvil (accesibilidad)
+  mobileMenu?.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || !isOpen) return;
+
+    const focusable = mobileMenu.querySelectorAll<HTMLElement>(
+      'a, button, [tabindex]:not([tabindex="-1"])'
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last?.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first?.focus();
+    }
+  });
+
+  // Background blur al hacer scroll
+  const navbar = document.getElementById("navbar") as HTMLElement;
+  let scrollTimeout: ReturnType<typeof setTimeout>;
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 10) {
+      navbar.classList.add("scrolled");
+    } else {
+      navbar.classList.remove("scrolled");
+    }
+  }, { passive: true });
+</script>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: var(--navbar-height);
+    background-color: transparent;
+    transition: background-color var(--transition-base),
+                backdrop-filter var(--transition-base),
+                box-shadow var(--transition-base);
+  }
+
+  /* Al hacer scroll: fondo translúcido con blur */
+  .navbar.scrolled {
+    background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border);
+  }
+
+  .navbar-inner {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* ─── Logo ──────────────────────────────────────────────── */
+  .logo {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .logo:hover {
+    color: var(--accent-blue);
+    text-decoration: none;
+  }
+
+  /* ─── Navegación escritorio ─────────────────────────────── */
+  .nav-desktop {
+    display: none;
+  }
+
+  .nav-list {
+    display: flex;
+    list-style: none;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+
+  .nav-link {
+    display: block;
+    padding: var(--space-xs) var(--space-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast),
+                background-color var(--transition-fast);
+    position: relative;
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+    text-decoration: none;
+    background-color: color-mix(in srgb, var(--text) 5%, transparent);
+  }
+
+  .nav-link.active {
+    color: var(--text);
+  }
+
+  /* Indicador de página activa: barrita inferior con gradiente */
+  .nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--accent-gradient);
+  }
+
+  /* ─── Acciones (idioma + tema) ──────────────────────────── */
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  /* ─── Hamburguesa (móvil) ───────────────────────────────── */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    padding: 0;
+    margin-left: var(--space-sm);
+  }
+
+  .menu-toggle-bar {
+    width: 18px;
+    height: 2px;
+    background-color: var(--text);
+    border-radius: 1px;
+    transition: transform var(--transition-fast),
+                opacity var(--transition-fast);
+  }
+
+  /* Animación de la hamburguesa cuando está abierta */
+  .menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* ─── Menú móvil ────────────────────────────────────────── */
+  .mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background-color: var(--bg);
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-base),
+                visibility var(--transition-base);
+  }
+
+  .mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    max-width: none;
+  }
+
+  .mobile-nav-link {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-semibold);
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .mobile-nav-link:hover,
+  .mobile-nav-link.active {
+    color: var(--text);
+  }
+
+  .mobile-nav-link.active {
+    color: var(--accent-blue);
+  }
+
+  /* ─── Responsive ────────────────────────────────────────── */
+  @media (min-width: 768px) {
+    .nav-desktop {
+      display: block;
+    }
+    .menu-toggle {
+      display: none;
+    }
+  }
+</style>

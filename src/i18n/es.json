@@ -1,0 +1,125 @@
+{
+  "site": {
+    "title": "Vicent Dan",
+    "description": "Ingeniero de Datos e Investigador Musical. Proyectos personales, experiencia profesional y formación académica."
+  },
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "education": "Formación",
+    "blog": "Blog",
+    "contact": "Contacto"
+  },
+  "home": {
+    "greeting": "[TEXTO PENDIENTE: saludo breve]",
+    "role": "Ingeniero de Datos & Investigador Musical",
+    "summary": "[TEXTO PENDIENTE: 2-3 líneas que sintetizan el perfil profesional, combinando la trayectoria en datos con la formación musical y la próxima especialización en ciberseguridad.]",
+    "cards": {
+      "experience": {
+        "title": "Experiencia",
+        "description": "Trayectoria profesional y musical"
+      },
+      "projects": {
+        "title": "Proyectos",
+        "description": "Trabajos personales destacados"
+      },
+      "education": {
+        "title": "Formación",
+        "description": "Grados, másteres y cursos"
+      }
+    }
+  },
+  "about": {
+    "title": "Sobre mí",
+    "photoAlt": "[TEXTO PENDIENTE: Foto profesional de Vicent Dan]",
+    "bio_paragraph_1": "[TEXTO PENDIENTE: Primer párrafo de presentación — formación, motivación y enfoque profesional.]",
+    "bio_paragraph_2": "[TEXTO PENDIENTE: Segundo párrafo — trayectoria profesional en datos.]",
+    "bio_paragraph_3": "[TEXTO PENDIENTE: Tercer párrafo — trayectoria musical como parte coherente del perfil.]",
+    "bio_paragraph_4": "[TEXTO PENDIENTE: Cuarto párrafo — próximos pasos (máster en ciberseguridad) y objetivos.]",
+    "tech_stack_title": "Tecnologías y herramientas",
+    "technologies": [
+      "Python", "SQL", "Pandas", "NumPy", "Scikit-learn",
+      "TensorFlow", "PyTorch", "Spark", "Docker", "Git",
+      "Airflow", "dbt", "Power BI", "Tableau", "AWS"
+    ]
+  },
+  "experience": {
+    "title": "Experiencia",
+    "professional_section": "Experiencia profesional",
+    "music_section": "Experiencia musical",
+    "no_items": "[TEXTO PENDIENTE: mensaje cuando no hay entradas]"
+  },
+  "projects": {
+    "title": "Proyectos personales",
+    "view_repo": "Repositorio",
+    "view_demo": "Demo en vivo",
+    "no_items": "[TEXTO PENDIENTE: mensaje cuando no hay proyectos]"
+  },
+  "education": {
+    "title": "Formación académica, certificaciones y cursos",
+    "academic_section": "Formación académica",
+    "certifications_section": "Certificaciones",
+    "courses_section": "Cursos",
+    "no_items": "[TEXTO PENDIENTE: mensaje cuando no hay entradas]"
+  },
+  "blog": {
+    "title": "Blog",
+    "reading_time": "{{minutes}} min de lectura",
+    "no_posts": "[TEXTO PENDIENTE: No hay artículos publicados todavía.]",
+    "previous_post": "← Anterior",
+    "next_post": "Siguiente →",
+    "not_available_in_lang": "[TEXTO PENDIENTE: Este artículo no está disponible en español. Puedes leerlo en {{availableLang}}.]"
+  },
+  "contact": {
+    "title": "Contacto",
+    "intro": "[TEXTO PENDIENTE: breve texto introductorio invitando a contactar.]",
+    "form": {
+      "name": "Nombre",
+      "name_placeholder": "Tu nombre",
+      "email": "Email",
+      "email_placeholder": "tu@email.com",
+      "subject": "Asunto",
+      "subject_placeholder": "¿De qué quieres hablar?",
+      "message": "Mensaje",
+      "message_placeholder": "Escribe tu mensaje aquí...",
+      "submit": "Enviar mensaje",
+      "submitting": "Enviando...",
+      "success": "¡Mensaje enviado! Gracias por contactar. Te responderé lo antes posible.",
+      "error": "Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo o escríbeme directamente a mi email.",
+      "validation": {
+        "name_required": "El nombre es obligatorio.",
+        "email_required": "El email es obligatorio.",
+        "email_invalid": "Introduce un email válido.",
+        "subject_required": "El asunto es obligatorio.",
+        "message_required": "El mensaje es obligatorio."
+      }
+    },
+    "direct_contact": "Contacto directo",
+    "email": "Email",
+    "linkedin": "LinkedIn"
+  },
+  "footer": {
+    "copyright": "© {{year}} Vicent Dan. Todos los derechos reservados."
+  },
+  "theme": {
+    "toggle_dark": "Cambiar a tema oscuro",
+    "toggle_light": "Cambiar a tema claro"
+  },
+  "language": {
+    "es": "Español",
+    "en": "English",
+    "ca": "Valencià/Català"
+  },
+  "ui": {
+    "skip_to_content": "Saltar al contenido principal",
+    "menu_open": "Abrir menú",
+    "menu_close": "Cerrar menú"
+  },
+  "404": {
+    "title": "Página no encontrada",
+    "message": "[TEXTO PENDIENTE: La página que buscas no existe o ha sido movida.]",
+    "back_home": "Volver al inicio"
+  }
+}

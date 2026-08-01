@@ -1,0 +1,83 @@
+---
+/**
+ * LanguageSwitcher.astro — Selector de idioma (ES/EN/CA).
+ *
+ * Características:
+ * - Muestra los tres idiomas como botones
+ * - El idioma activo está marcado visualmente
+ * - Al cambiar de idioma, mantiene la página actual (no redirige a Inicio)
+ * - Sin dependencias: JS vanilla para el cambio de ruta
+ *
+ * Props:
+ * @param locale - Idioma actual
+ * @param currentPath - Ruta actual para traducir al cambiar de idioma
+ */
+
+import { getTranslatedPath, LANGUAGES, type Locale } from "@i18n/utils";
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+---
+
+<div class="lang-switcher" role="group" aria-label="Selector de idioma">
+  {LANGUAGES.map((lang) => {
+    const isActive = lang.code === locale;
+    const targetPath = getTranslatedPath(currentPath, lang.code);
+
+    return (
+      <a
+        href={targetPath}
+        class="lang-btn"
+        class:list={[{ active: isActive }]}
+        aria-current={isActive ? "true" : undefined}
+        aria-label={lang.name}
+        hreflang={lang.code}
+        lang={lang.code}
+      >
+        {lang.code.toUpperCase()}
+      </a>
+    );
+  })}
+</div>
+
+<style>
+  .lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 28px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    color: var(--text-muted);
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast),
+                background-color var(--transition-fast),
+                border-color var(--transition-fast);
+  }
+
+  .lang-btn:hover {
+    color: var(--text);
+    background-color: color-mix(in srgb, var(--text) 5%, transparent);
+    text-decoration: none;
+  }
+
+  .lang-btn.active {
+    color: var(--text);
+    border-color: var(--border);
+    background-color: color-mix(in srgb, var(--text) 8%, transparent);
+  }
+</style>

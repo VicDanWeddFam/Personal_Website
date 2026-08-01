@@ -1,0 +1,255 @@
+---
+/**
+ * index.astro — Página de Inicio (ES, idioma por defecto, sin prefijo).
+ *
+ * Estructura:
+ * - Hero con nombre, titular profesional y resumen
+ * - 3 tarjetas de navegación a las secciones principales
+ * - Animación de entrada escalonada
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getDictionary, getTranslatedPath, LANGUAGES, type Locale } from "@i18n/utils";
+
+const locale: Locale = "es";
+const t = getDictionary(locale);
+const path = "/";
+
+// Construir enlaces alternativos para hreflang
+const alternateLinks = LANGUAGES.map((lang) => ({
+  lang: lang.code,
+  href: new URL(getTranslatedPath(path, lang.code), Astro.site).href,
+}));
+
+// Enlaces a las secciones desde las tarjetas
+const cards = [
+  {
+    title: t.home.cards.experience.title,
+    description: t.home.cards.experience.description,
+    href: getTranslatedPath("/experience", locale),
+    accent: "blue" as const,
+  },
+  {
+    title: t.home.cards.projects.title,
+    description: t.home.cards.projects.description,
+    href: getTranslatedPath("/projects", locale),
+    accent: "green" as const,
+  },
+  {
+    title: t.home.cards.education.title,
+    description: t.home.cards.education.description,
+    href: getTranslatedPath("/education", locale),
+    accent: "purple" as const,
+  },
+];
+---
+
+<BaseLayout
+  title={`${t.site.title} — ${t.home.role}`}
+  description={t.site.description}
+  locale={locale}
+  canonicalURL={new URL(path, Astro.site).href}
+  alternateLinks={alternateLinks}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container-site">
+      <!-- Línea decorativa con gradiente -->
+      <div class="hero-accent-line" aria-hidden="true"></div>
+
+      <!-- Saludo -->
+      <p class="hero-greeting animate-fade-in" style="animation-delay: 100ms;">
+        {t.home.greeting}
+      </p>
+
+      <!-- Nombre -->
+      <h1 class="hero-name animate-fade-in" style="animation-delay: 200ms;">
+        {t.site.title}
+      </h1>
+
+      <!-- Titular profesional -->
+      <p class="hero-role animate-fade-in" style="animation-delay: 300ms;">
+        {t.home.role}
+      </p>
+
+      <!-- Resumen -->
+      <p class="hero-summary animate-fade-in" style="animation-delay: 400ms;">
+        {t.home.summary}
+      </p>
+    </div>
+  </section>
+
+  <!-- Tarjetas de navegación -->
+  <section class="cards-section">
+    <div class="container-site">
+      <div class="cards-grid">
+        {cards.map((card, i) => (
+          <a
+            href={card.href}
+            class="card"
+            class:list={[`card-accent-${card.accent}`]}
+            style={`animation-delay: ${500 + i * 100}ms;`}
+          >
+            <h2 class="card-title">{card.title}</h2>
+            <p class="card-description">{card.description}</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ─── Hero ──────────────────────────────────────────────── */
+  .hero {
+    padding: var(--space-2xl) 0 var(--space-xl);
+    text-align: center;
+  }
+
+  .hero-accent-line {
+    width: 60px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--accent-gradient);
+    margin: 0 auto var(--space-lg);
+  }
+
+  .hero-greeting {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin: 0 auto var(--space-sm);
+    opacity: 0;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    color: var(--text);
+    margin: 0 auto var(--space-sm);
+    letter-spacing: -0.03em;
+    opacity: 0;
+  }
+
+  .hero-role {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: var(--accent-blue);
+    margin: 0 auto var(--space-lg);
+    opacity: 0;
+  }
+
+  .hero-summary {
+    font-size: var(--text-base);
+    color: var(--text-muted);
+    margin: 0 auto;
+    max-width: var(--text-line-width);
+    opacity: 0;
+  }
+
+  /* Animación de entrada: fade-in-up */
+  .animate-fade-in {
+    animation: fade-in-up 400ms ease forwards;
+  }
+
+  /* ─── Tarjetas ──────────────────────────────────────────── */
+  .cards-section {
+    padding: var(--space-lg) 0 var(--space-2xl);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .card {
+    display: block;
+    padding: var(--space-lg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    text-decoration: none;
+    transition: border-color var(--transition-base),
+                transform var(--transition-base),
+                box-shadow var(--transition-base);
+    opacity: 0;
+    animation: fade-in-up 400ms ease forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Borde superior de acento sutil */
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: transparent;
+    transition: background var(--transition-base);
+  }
+
+  .card-accent-blue::before {
+    background: var(--accent-blue);
+  }
+  .card-accent-green::before {
+    background: var(--accent-green);
+  }
+  .card-accent-purple::before {
+    background: var(--accent-purple);
+  }
+
+  .card:hover {
+    border-color: var(--text-muted);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    color: var(--text);
+    margin: 0 0 var(--space-xs);
+  }
+
+  .card-description {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin: 0;
+    max-width: none;
+  }
+
+  .card-arrow {
+    position: absolute;
+    bottom: var(--space-md);
+    right: var(--space-md);
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+    transition: transform var(--transition-fast),
+                color var(--transition-fast);
+  }
+
+  .card:hover .card-arrow {
+    transform: translateX(4px);
+    color: var(--text);
+  }
+
+  /* ─── Responsive ────────────────────────────────────────── */
+  @media (min-width: 640px) {
+    .cards-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+    }
+  }
+</style>
