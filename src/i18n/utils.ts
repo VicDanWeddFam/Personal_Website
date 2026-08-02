@@ -24,8 +24,8 @@ const dictionaries: Record<Locale, typeof es> = { es, en, ca };
  * para usar en el selector de idioma y en hreflang.
  */
 export const LANGUAGES: { code: Locale; name: string }[] = [
-  { code: "es", name: "Español" },
   { code: "en", name: "English" },
+  { code: "es", name: "Español" },
   { code: "ca", name: "Valencià/Català" },
 ];
 

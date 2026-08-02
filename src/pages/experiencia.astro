@@ -35,8 +35,8 @@ function getAccentClass(accent: string): string {
   canonicalURL={new URL(path, Astro.site).href}
   alternateLinks={alternateLinks}
 >
-  <section class="section">
-    <div class="container-site">
+  <section class="exp-section">
+    <div class="exp-container">
       <h1 class="page-title">{t.experience.title}</h1>
 
       <!-- Bloque: Experiencia profesional -->
@@ -57,9 +57,9 @@ function getAccentClass(accent: string): string {
             </div>
 
             <!-- Columna derecha: contenido -->
-            <div class="timeline-content">
+            <div class="timeline-content" style="max-width: none; width: 100%;">
               <h3 class="entry-role">{entry.role}</h3>
-              <p class="entry-company">{entry.company}</p>
+              <p class="entry-company" style="max-width: none;">{entry.company}</p>
 
               <!-- Etiquetas de tecnología con color de acento -->
               <div class="entry-tags">
@@ -85,7 +85,7 @@ function getAccentClass(accent: string): string {
         ))}
       </div>
 
-      <!-- Bloque: Experiencia musical -->
+  <!-- Bloque: Experiencia musical -->
       {musical.length > 0 && (
         <>
           <h2 class="section-heading">{t.experience.music_section}</h2>
@@ -130,8 +130,16 @@ function getAccentClass(accent: string): string {
 </BaseLayout>
 
 <style>
-  .section {
+  .exp-section {
     padding: var(--space-2xl) 0;
+    width: 100%;
+  }
+
+  .exp-container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 var(--space-md);
   }
 
   .page-title {
@@ -155,9 +163,9 @@ function getAccentClass(accent: string): string {
 
   .timeline-entry {
     display: grid;
-    grid-template-columns: 120px 1fr;
+    grid-template-columns: 120px 40px 1fr;
     gap: 0;
-    position: relative;
+    align-items: start;
     padding-bottom: var(--space-lg);
   }
 
@@ -165,9 +173,9 @@ function getAccentClass(accent: string): string {
     padding-bottom: 0;
   }
 
-  /* Columna de fechas (mono) */
+  /* Columna de fechas (mono) — columna 1 */
   .timeline-date {
-    padding-right: var(--space-md);
+    padding-right: var(--space-sm);
     text-align: right;
   }
 
@@ -179,12 +187,14 @@ function getAccentClass(accent: string): string {
     white-space: pre-line;
   }
 
-  /* Línea vertical con punto */
+  /* Línea vertical con punto — columna 2 */
   .timeline-line {
     position: relative;
     width: 1px;
+    height: 100%;
+    min-height: 24px;
     background-color: var(--border);
-    margin: 0 var(--space-sm);
+    margin: 0 auto;
   }
 
   .timeline-dot {
@@ -198,11 +208,11 @@ function getAccentClass(accent: string): string {
     background-color: var(--border);
   }
 
-  .timeline-entry:first-child .timeline-dot {
+  .timeline-dot {
     background-color: var(--accent-blue);
   }
 
-  /* Columna de contenido */
+  /* Columna de contenido — columna 3 */
   .timeline-content {
     padding-left: var(--space-md);
   }
@@ -219,6 +229,14 @@ function getAccentClass(accent: string): string {
     font-size: var(--text-sm);
     color: var(--text-muted);
     margin: 0 0 var(--space-sm);
+    max-width: none;
+  }
+
+  /* Quitar restricción de ancho global en toda la sección */
+  .exp-section p,
+  .entry-description p,
+  .entry-company {
+    max-width: none;
   }
 
   /* Etiquetas de tecnología */
@@ -312,13 +330,13 @@ function getAccentClass(accent: string): string {
   @media (max-width: 640px) {
     .timeline-entry {
       grid-template-columns: 1fr;
-      gap: 0;
     }
 
     .timeline-date {
       text-align: left;
       padding-right: 0;
       padding-bottom: var(--space-xs);
+      grid-column: 1;
     }
 
     .timeline-line {
@@ -327,7 +345,7 @@ function getAccentClass(accent: string): string {
 
     .timeline-content {
       padding-left: 0;
-      padding-top: 0;
+      grid-column: 1;
     }
   }
 </style>

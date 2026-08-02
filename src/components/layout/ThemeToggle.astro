@@ -2,14 +2,9 @@
 /**
  * ThemeToggle.astro — Botón de cambio de tema claro/oscuro.
  *
- * Implementa:
- * - Icono de sol/luna que cambia según el tema actual
- * - Guarda la preferencia en localStorage
- * - Respeta prefers-color-scheme en la primera visita
- * - Sin dependencias: JS vanilla inline
- *
- * Props:
- * @param locale - Idioma actual para el aria-label
+ * Lógica visual:
+ * - Tema oscuro (default) → muestra icono de sol ☀️ (indica "puedes cambiar a claro")
+ * - Tema claro → muestra icono de luna 🌙 (indica "puedes cambiar a oscuro")
  */
 
 import { getDictionary, type Locale } from "@i18n/utils";
@@ -29,7 +24,7 @@ const t = getDictionary(locale);
   aria-label={t.theme.toggle_light}
   title={t.theme.toggle_light}
 >
-  <!-- Icono sol (tema claro) -->
+  <!-- Sol: visible en tema oscuro -->
   <svg
     class="theme-icon theme-icon-sun"
     xmlns="http://www.w3.org/2000/svg"
@@ -54,7 +49,7 @@ const t = getDictionary(locale);
     <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
   </svg>
 
-  <!-- Icono luna (tema oscuro) -->
+  <!-- Luna: visible en tema claro -->
   <svg
     class="theme-icon theme-icon-moon"
     xmlns="http://www.w3.org/2000/svg"
@@ -73,38 +68,25 @@ const t = getDictionary(locale);
 </button>
 
 <script>
-  const toggle = document.getElementById("theme-toggle") as HTMLButtonElement;
-  const html = document.documentElement;
+  const toggle = document.getElementById("theme-toggle");
+  if (toggle) {
+    const html = document.documentElement;
 
-  function updateThemeUI() {
-    const isDark = html.getAttribute("data-theme") === "dark";
-    // Actualizar aria-label según el tema actual
-    // (el texto se lee de los atributos data-* o se actualiza aquí)
-    toggle.setAttribute(
-      "aria-label",
-      isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"
-    );
-  }
-
-  toggle?.addEventListener("click", () => {
-    const current = html.getAttribute("data-theme");
-    const next = current === "dark" ? "light" : "dark";
-    html.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-    updateThemeUI();
-  });
-
-  // Inicializar la UI al cargar
-  updateThemeUI();
-
-  // Escuchar cambios del sistema mientras la página está abierta
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-    // Solo aplicar si el usuario no ha elegido manualmente
-    if (!localStorage.getItem("theme")) {
-      html.setAttribute("data-theme", e.matches ? "dark" : "light");
-      updateThemeUI();
+    function updateIcon() {
+      const isDark = html.getAttribute("data-theme") === "dark";
+      toggle?.setAttribute("aria-label", isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
     }
-  });
+
+    toggle.addEventListener("click", () => {
+      const current = html.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      updateIcon();
+    });
+
+    updateIcon();
+  }
 </script>
 
 <style>
@@ -112,8 +94,8 @@ const t = getDictionary(locale);
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     background: none;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
@@ -129,20 +111,21 @@ const t = getDictionary(locale);
     border-color: var(--text-muted);
   }
 
-  /* Mostrar/ocultar iconos según el tema */
+  /* Por defecto (tema oscuro): sol visible, luna oculta */
   .theme-icon-sun {
-    display: none;
+    display: block;
   }
 
   .theme-icon-moon {
-    display: block;
-  }
-
-  [data-theme="dark"] .theme-icon-sun {
-    display: block;
-  }
-
-  [data-theme="dark"] .theme-icon-moon {
     display: none;
+  }
+
+  /* Tema claro: luna visible, sol oculta */
+  [data-theme="light"] .theme-icon-sun {
+    display: none;
+  }
+
+  [data-theme="light"] .theme-icon-moon {
+    display: block;
   }
 </style>

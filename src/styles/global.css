@@ -4,6 +4,8 @@
    Importa tokens.css y define los estilos globales usando Tailwind.
    ========================================================================== */
 
+@import "./tokens.css";
+
 /* ─── Fontsource (self-hosted, sin llamadas a Google) ───────
    Solo cargamos los pesos que realmente usamos para minimizar el bundle.
    ========================================================================== */
@@ -70,9 +72,7 @@
   /* ─── Párrafos de lectura ─────────────────────────────────
      Limitamos el ancho a ~65 caracteres para legibilidad óptima.
      ========================================================= */
-  p, li {
-    max-width: var(--text-line-width);
-  }
+  /* Ya no aplicamos max-width global a párrafos — cada sección lo controla */
 
   /* ─── Selección de texto ────────────────────────────────── */
   ::selection {

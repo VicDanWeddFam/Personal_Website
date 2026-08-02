@@ -46,9 +46,9 @@ const alternateLinks = LANGUAGES.map((lang) => ({
             <div class="timeline-line" aria-hidden="true">
               <div class="timeline-dot"></div>
             </div>
-            <div class="timeline-content">
+            <div class="timeline-content" style="max-width: none; width: 100%;">
               <h3 class="entry-title">{entry.title}</h3>
-              <p class="entry-institution">{entry.institution}</p>
+              <p class="entry-institution" style="max-width: none;">{entry.institution}</p>
               {entry.description && (
                 <details class="entry-details">
                   <summary class="entry-summary">
@@ -142,9 +142,9 @@ const alternateLinks = LANGUAGES.map((lang) => ({
 
   .timeline-entry {
     display: grid;
-    grid-template-columns: 120px 1fr;
+    grid-template-columns: 120px 40px 1fr;
     gap: 0;
-    position: relative;
+    align-items: start;
     padding-bottom: var(--space-lg);
   }
 
@@ -206,7 +206,7 @@ const alternateLinks = LANGUAGES.map((lang) => ({
     background-color: var(--border);
   }
 
-  .timeline-entry:first-of-type .timeline-dot {
+  .timeline-dot {
     background-color: var(--accent-blue);
   }
 
@@ -226,6 +226,13 @@ const alternateLinks = LANGUAGES.map((lang) => ({
     font-size: var(--text-sm);
     color: var(--text-muted);
     margin: 0 0 var(--space-xs);
+    max-width: none;
+  }
+
+  .section p,
+  .entry-description p,
+  .entry-institution {
+    max-width: none;
   }
 
   .entry-desc-simple {
@@ -298,6 +305,7 @@ const alternateLinks = LANGUAGES.map((lang) => ({
       text-align: left;
       padding-right: 0;
       padding-bottom: var(--space-xs);
+      grid-column: 1;
     }
 
     .timeline-line {
@@ -306,6 +314,7 @@ const alternateLinks = LANGUAGES.map((lang) => ({
 
     .timeline-content {
       padding-left: 0;
+      grid-column: 1;
     }
   }
 </style>

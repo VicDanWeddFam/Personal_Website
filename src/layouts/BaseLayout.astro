@@ -1,27 +1,21 @@
 ---
 /**
- * BaseLayout.astro — Layout raíz de toda la web.
+ * BaseLayout.astro — Layout con sidebar de navegación + nombre/rol centrado global.
  *
- * Responsabilidades:
- * - Estructura HTML base (<html>, <head>, <body>)
- * - Script inline anti-FOUC para el tema (antes de pintar)
- * - Carga de estilos globales y fuentes
- * - Skip-to-content para accesibilidad
- * - Navbar y Footer comunes
- * - View Transitions API de Astro
- *
- * Props:
- * @param {string} title - Título de la página (se usa en <title> y OG)
- * @param {string} description - Meta description
- * @param {string} locale - Código de idioma ('es', 'en', 'ca')
- * @param {string} canonicalURL - URL canónica de la página
- * @param {object} alternateLinks - Enlaces hreflang alternativos
+ * Estructura:
+ * - Sidebar izquierda fija: solo enlaces de navegación
+ * - Esquina superior derecha: selector de idioma + toggle de tema
+ * - Cabecera global centrada: nombre completo + rol (fuente grande)
+ * - Contenido de la página debajo
+ * - Footer al final
+ * - En móvil: sidebar colapsa con hamburguesa
  */
 
 import "@styles/global.css";
-import Navbar from "@components/layout/Navbar.astro";
 import Footer from "@components/layout/Footer.astro";
-import type { Locale } from "@i18n/utils";
+import { getDictionary, getTranslatedPath, type Locale } from "@i18n/utils";
+import ThemeToggle from "@components/layout/ThemeToggle.astro";
+import LanguageSwitcher from "@components/layout/LanguageSwitcher.astro";
 
 interface Props {
   title: string;
@@ -41,10 +35,28 @@ const {
   ogImage = "/og-default.png",
 } = Astro.props;
 
-// Construir lista de hreflang con x-default
+const t = getDictionary(locale);
+
+const navLinks = [
+  { key: "home", href: getTranslatedPath("/", locale).replace(/\/$/, "") || "/" },
+  { key: "about", href: getTranslatedPath("/about", locale) },
+  { key: "experience", href: getTranslatedPath("/experience", locale) },
+  { key: "projects", href: getTranslatedPath("/projects", locale) },
+  { key: "education", href: getTranslatedPath("/education", locale) },
+  { key: "blog", href: getTranslatedPath("/blog", locale) },
+  { key: "contact", href: getTranslatedPath("/contact", locale) },
+];
+
+function isActive(href: string): boolean {
+  const currentPath = Astro.url.pathname;
+  if (href === "/" || href === `/${locale}`) {
+    return currentPath === "/" || currentPath === `/${locale}` || currentPath === `/${locale}/`;
+  }
+  return currentPath.startsWith(href);
+}
+
 const allAlternates = [
   ...alternateLinks,
-  // x-default apunta a la versión en español (sin prefijo)
   { lang: "x-default", href: canonicalURL.replace(/^\/(en|ca)\//, "/") },
 ];
 ---
@@ -54,20 +66,10 @@ const allAlternates = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- SEO básico -->
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-
-    <!-- hreflang para SEO multilingüe -->
-    {
-      allAlternates.map((alt) => (
-        <link rel="alternate" hreflang={alt.lang} href={alt.href} />
-      ))
-    }
-
-    <!-- Open Graph -->
+    {allAlternates.map((alt) => (<link rel="alternate" hreflang={alt.lang} href={alt.href} />))}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -75,60 +77,130 @@ const allAlternates = [
     <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Preload de fuentes críticas (solo los pesos que se usan en el Hero) -->
-    <!--
-      Descomenta esto cuando necesites optimizar la carga de fuentes:
-      <link rel="preload" href="/fonts/..." as="font" type="font/woff2" crossorigin />
-    -->
-
-    <!--
-      Script inline anti-FOUC: aplica el tema ANTES de que el navegador
-      pinte el primer píxel. Lee localStorage y prefers-color-scheme.
-      Se ejecuta sincrónicamente en el <head>, bloqueando el render
-      el mínimo imprescindible.
-    -->
+    <!-- Anti-FOUC: tema oscuro por defecto -->
     <script is:inline>
       (function () {
-        const saved = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)"
-        ).matches;
-        // Si hay preferencia guardada, úsala. Si no, usa la del sistema.
-        const theme = saved || (prefersDark ? "dark" : "light");
+        var saved = localStorage.getItem("theme");
+        var theme = saved || "dark";
         document.documentElement.setAttribute("data-theme", theme);
       })();
     </script>
 
-    <!-- View Transitions API de Astro — fundido cruzado entre páginas -->
     <meta name="astro-view-transitions-enabled" content="true" />
     <meta name="astro-view-transitions-fallback" content="animate" />
   </head>
 
   <body>
-    <!-- Enlace de accesibilidad: saltar al contenido principal -->
-    <a href="#main-content" class="skip-to-content">
-      <!-- Texto desde el diccionario (se inyecta vía slot o prop) -->
-      Saltar al contenido principal
-    </a>
+    <a href="#main-content" class="skip-to-content">Saltar al contenido principal</a>
 
-    <Navbar locale={locale} currentPath={Astro.url.pathname} />
+    <div class="app-layout">
+      <!-- Sidebar: solo navegación -->
+      <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav" aria-label="Navegación principal">
+          <ul class="sidebar-nav-list">
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <li>
+                  <a
+                    href={link.href}
+                    class="sidebar-nav-link"
+                    class:list={[{ active }]}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    {t.nav[link.key as keyof typeof t.nav]}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </aside>
 
-    <main id="main-content" tabindex="-1">
-      <slot />
-    </main>
+      <!-- Contenido principal -->
+      <div class="main-wrapper">
+        <!-- Barra superior: idiomas + tema (esquina derecha) -->
+        <div class="top-bar">
+          <div class="top-bar-actions">
+            <LanguageSwitcher locale={locale} currentPath={Astro.url.pathname} />
+            <ThemeToggle locale={locale} />
+          </div>
+        </div>
 
-    <Footer locale={locale} />
+        <!-- Botón hamburguesa (móvil) -->
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label={t.ui.menu_open}
+          aria-expanded="false"
+          aria-controls="sidebar"
+        >
+          <span class="menu-toggle-bar"></span>
+          <span class="menu-toggle-bar"></span>
+          <span class="menu-toggle-bar"></span>
+        </button>
+
+        <main id="main-content" tabindex="-1">
+          <!-- Cabecera global: nombre + rol centrados (visible en todas las páginas) -->
+          <div class="global-header">
+            <div class="global-header-accent" aria-hidden="true"></div>
+            <a href={getTranslatedPath("/", locale).replace(/\/$/, "") || "/"} class="global-name-link">
+              <h1 class="global-name">{t.site.title}</h1>
+            </a>
+            <p class="global-role">{t.home.role}</p>
+          </div>
+
+          <slot />
+        </main>
+
+        <Footer locale={locale} />
+      </div>
+    </div>
+
+    <!-- Overlay móvil -->
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
   </body>
 </html>
 
+<script>
+  const menuToggle = document.getElementById("menu-toggle") as HTMLButtonElement;
+  const sidebar = document.getElementById("sidebar") as HTMLElement;
+  const overlay = document.getElementById("sidebar-overlay") as HTMLElement;
+  const body = document.body;
+  let isOpen = false;
+
+  function openSidebar() {
+    isOpen = true;
+    sidebar.classList.add("is-open");
+    overlay.classList.add("is-visible");
+    menuToggle.setAttribute("aria-expanded", "true");
+    body.style.overflow = "hidden";
+  }
+
+  function closeSidebar() {
+    isOpen = false;
+    sidebar.classList.remove("is-open");
+    overlay.classList.remove("is-visible");
+    menuToggle.setAttribute("aria-expanded", "false");
+    body.style.overflow = "";
+    menuToggle.focus();
+  }
+
+  menuToggle?.addEventListener("click", () => {
+    isOpen ? closeSidebar() : openSidebar();
+  });
+  overlay?.addEventListener("click", closeSidebar);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isOpen) closeSidebar();
+  });
+</script>
+
 <style is:global>
-  /* Skip-to-content: oculto hasta que recibe foco */
+  /* ─── Skip to content ──────────────────────────────────── */
   .skip-to-content {
     position: absolute;
     top: -100%;
@@ -144,8 +216,199 @@ const allAlternates = [
     text-decoration: none;
     transition: top var(--transition-fast);
   }
+  .skip-to-content:focus { top: var(--space-sm); }
 
-  .skip-to-content:focus {
+  /* ─── Layout ───────────────────────────────────────────── */
+  body { padding-top: 0; }
+
+  .app-layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ─── Sidebar ──────────────────────────────────────────── */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 200px;
+    background-color: var(--surface);
+    border-right: 1px solid var(--border);
+    z-index: 50;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: var(--space-xl) var(--space-md);
+    padding-top: 10rem;
+  }
+
+  .sidebar-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: none;
+  }
+
+  .sidebar-nav-link {
+    display: block;
+    padding: var(--space-xs) var(--space-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast),
+                background-color var(--transition-fast);
+  }
+
+  .sidebar-nav-link:hover {
+    color: var(--text);
+    background-color: color-mix(in srgb, var(--text) 5%, transparent);
+    text-decoration: none;
+  }
+
+  .sidebar-nav-link.active {
+    color: var(--text);
+    background-color: color-mix(in srgb, var(--accent-blue) 12%, transparent);
+  }
+
+  /* ─── Top bar (idiomas + tema) ─────────────────────────── */
+  .top-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 var(--space-md);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background-color: var(--bg);
+  }
+
+  .top-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  /* ─── Contenido principal ──────────────────────────────── */
+  .main-wrapper {
+    flex: 1;
+    margin-left: 200px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .main-wrapper main {
+    flex: 1;
+  }
+
+  /* ─── Cabecera global: nombre + rol ────────────────────── */
+  .global-header {
+    text-align: center;
+    padding: 0 0 var(--space-xl);
+  }
+
+  .global-header-accent {
+    width: 60px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--accent-gradient);
+    margin: 0 auto var(--space-sm);
+  }
+
+  .global-name-link {
+    text-decoration: none;
+    display: block;
+  }
+
+  .global-name {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--text);
+    margin: 0 auto 2px;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .global-name-link:hover .global-name {
+    color: var(--accent-blue);
+  }
+
+  .global-role {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: var(--accent-blue);
+    margin: 0 auto;
+  }
+
+  /* ─── Hamburguesa (móvil) ──────────────────────────────── */
+  .menu-toggle {
+    display: none;
+    position: fixed;
     top: var(--space-sm);
+    left: var(--space-sm);
+    z-index: 60;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .menu-toggle-bar {
+    width: 18px;
+    height: 2px;
+    background-color: var(--text);
+    border-radius: 1px;
+    transition: transform var(--transition-fast),
+                opacity var(--transition-fast);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* ─── Overlay ──────────────────────────────────────────── */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 40;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+  }
+  .sidebar-overlay.is-visible { opacity: 1; }
+
+  /* ─── Responsive ───────────────────────────────────────── */
+  @media (max-width: 767px) {
+    .sidebar {
+      transform: translateX(-100%);
+      transition: transform var(--transition-base);
+      width: 260px;
+      justify-content: flex-start;
+      padding-top: var(--space-2xl);
+    }
+    .sidebar.is-open { transform: translateX(0); }
+    .sidebar-overlay { display: block; }
+    .main-wrapper { margin-left: 0; }
+    .menu-toggle { display: flex; }
   }
 </style>

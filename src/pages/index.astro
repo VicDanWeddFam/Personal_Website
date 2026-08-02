@@ -1,13 +1,4 @@
 ---
-/**
- * index.astro — Página de Inicio (ES, idioma por defecto, sin prefijo).
- *
- * Estructura:
- * - Hero con nombre, titular profesional y resumen
- * - 3 tarjetas de navegación a las secciones principales
- * - Animación de entrada escalonada
- */
-
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { getDictionary, getTranslatedPath, LANGUAGES, type Locale } from "@i18n/utils";
 
@@ -15,13 +6,11 @@ const locale: Locale = "es";
 const t = getDictionary(locale);
 const path = "/";
 
-// Construir enlaces alternativos para hreflang
 const alternateLinks = LANGUAGES.map((lang) => ({
   lang: lang.code,
   href: new URL(getTranslatedPath(path, lang.code), Astro.site).href,
 }));
 
-// Enlaces a las secciones desde las tarjetas
 const cards = [
   {
     title: t.home.cards.experience.title,
@@ -51,24 +40,10 @@ const cards = [
   canonicalURL={new URL(path, Astro.site).href}
   alternateLinks={alternateLinks}
 >
-  <!-- Hero -->
+  <!-- Resumen (el nombre y rol ya están en la cabecera global del layout) -->
   <section class="hero">
     <div class="container-site">
-      <!-- Línea decorativa con gradiente -->
-      <div class="hero-accent-line" aria-hidden="true"></div>
-
-      <!-- Nombre -->
-      <h1 class="hero-name animate-fade-in" style="animation-delay: 200ms;">
-        {t.site.title}
-      </h1>
-
-      <!-- Titular profesional -->
-      <p class="hero-role animate-fade-in" style="animation-delay: 300ms;">
-        {t.home.role}
-      </p>
-
-      <!-- Resumen -->
-      <p class="hero-summary animate-fade-in" style="animation-delay: 400ms;">
+      <p class="hero-summary animate-fade-in" style="animation-delay: 100ms;">
         {t.home.summary}
       </p>
     </div>
@@ -96,46 +71,10 @@ const cards = [
 </BaseLayout>
 
 <style>
-  /* ─── Hero ──────────────────────────────────────────────── */
   .hero {
-    padding: var(--space-2xl) 0 var(--space-xl);
+    padding: 0 0 var(--space-lg);
     text-align: center;
   }
-
-  .hero-accent-line {
-    width: 60px;
-    height: 3px;
-    border-radius: 2px;
-    background: var(--accent-gradient);
-    margin: 0 auto var(--space-lg);
-  }
-
-  .hero-greeting {
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    margin: 0 auto var(--space-sm);
-    opacity: 0;
-  }
-
-  .hero-name {
-    font-family: var(--font-display);
-    font-size: var(--text-4xl);
-    font-weight: var(--font-bold);
-    color: var(--text);
-    margin: 0 auto var(--space-sm);
-    letter-spacing: -0.03em;
-    opacity: 0;
-  }
-
-  .hero-role {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    color: var(--accent-blue);
-    margin: 0 auto var(--space-lg);
-    opacity: 0;
-  }
-
   .hero-summary {
     font-size: var(--text-base);
     color: var(--text-muted);
@@ -143,23 +82,17 @@ const cards = [
     max-width: var(--text-line-width);
     opacity: 0;
   }
-
-  /* Animación de entrada: fade-in-up */
   .animate-fade-in {
     animation: fade-in-up 400ms ease forwards;
   }
-
-  /* ─── Tarjetas ──────────────────────────────────────────── */
   .cards-section {
     padding: var(--space-lg) 0 var(--space-2xl);
   }
-
   .cards-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-md);
   }
-
   .card {
     display: block;
     padding: var(--space-lg);
@@ -175,8 +108,6 @@ const cards = [
     position: relative;
     overflow: hidden;
   }
-
-  /* Borde superior de acento sutil */
   .card::before {
     content: "";
     position: absolute;
@@ -187,24 +118,15 @@ const cards = [
     background: transparent;
     transition: background var(--transition-base);
   }
-
-  .card-accent-blue::before {
-    background: var(--accent-blue);
-  }
-  .card-accent-green::before {
-    background: var(--accent-green);
-  }
-  .card-accent-purple::before {
-    background: var(--accent-purple);
-  }
-
+  .card-accent-blue::before { background: var(--accent-blue); }
+  .card-accent-green::before { background: var(--accent-green); }
+  .card-accent-purple::before { background: var(--accent-purple); }
   .card:hover {
     border-color: var(--text-muted);
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
     text-decoration: none;
   }
-
   .card-title {
     font-family: var(--font-display);
     font-size: var(--text-lg);
@@ -212,14 +134,12 @@ const cards = [
     color: var(--text);
     margin: 0 0 var(--space-xs);
   }
-
   .card-description {
     font-size: var(--text-sm);
     color: var(--text-muted);
     margin: 0;
     max-width: none;
   }
-
   .card-arrow {
     position: absolute;
     bottom: var(--space-md);
@@ -229,22 +149,11 @@ const cards = [
     transition: transform var(--transition-fast),
                 color var(--transition-fast);
   }
-
   .card:hover .card-arrow {
     transform: translateX(4px);
     color: var(--text);
   }
-
-  /* ─── Responsive ────────────────────────────────────────── */
   @media (min-width: 640px) {
-    .cards-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  @media (min-width: 768px) {
-    .hero {
-      padding: var(--space-2xl) 0 var(--space-xl);
-    }
+    .cards-grid { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
