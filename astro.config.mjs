@@ -12,7 +12,9 @@ export default defineConfig({
   i18n: {
     defaultLocale: "es",
     locales: ["es", "en", "ca"],
-    prefixDefaultLocale: false,
+    routing: {
+      prefixDefaultLocale: false,
+    },
   },
 
   // ─── Dominio ─────────────────────────────────────────────
@@ -39,6 +41,7 @@ export default defineConfig({
 
   // ─── Vite plugins ───────────────────────────────────────
   vite: {
+    // @ts-ignore — TailwindCSS v4 plugin type mismatch with Astro's internal Vite types
     plugins: [tailwindcss()],
   },
 

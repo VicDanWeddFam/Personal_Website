@@ -1,0 +1,105 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getDictionary, getTranslatedPath, LANGUAGES, type Locale } from "@i18n/utils";
+import formacionData from "@data/formacion/es.json";
+
+const locale: Locale = "en";
+const t = getDictionary(locale);
+const path = "/en/education";
+
+const alternateLinks = LANGUAGES.map((lang) => ({
+  lang: lang.code,
+  href: new URL(getTranslatedPath(path, lang.code), Astro.site).href,
+}));
+---
+
+<BaseLayout
+  title={`${t.education.title} — ${t.site.title}`}
+  description={t.site.description}
+  locale={locale}
+  canonicalURL={new URL(path, Astro.site).href}
+  alternateLinks={alternateLinks}
+>
+  <section class="section">
+    <div class="container-site">
+      <h1 class="page-title">{t.education.title}</h1>
+      <h2 class="section-heading">{t.education.academic_section}</h2>
+      <div class="timeline">
+        {formacionData.academic.map((entry) => (
+          <div class="timeline-entry">
+            <div class="timeline-date">
+              <span class="date-mono">{entry.startDate} — {entry.endDate}</span>
+              {entry.status === "en_curso" && <span class="status-badge status-en-curso">In progress</span>}
+              {entry.status === "no_terminado" && <span class="status-badge status-no-terminado">Discontinued</span>}
+            </div>
+            <div class="timeline-line" aria-hidden="true"><div class="timeline-dot"></div></div>
+            <div class="timeline-content">
+              <h3 class="entry-title">{entry.title}</h3>
+              <p class="entry-institution">{entry.institution}</p>
+              {entry.description && (
+                <details class="entry-details">
+                  <summary class="entry-summary"><span class="summary-text">More</span><span class="summary-icon" aria-hidden="true">▾</span></summary>
+                  <div class="entry-description">{entry.description.split("\n\n").map((p: string) => (<p>{p.trim()}</p>))}</div>
+                </details>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+      <h2 class="section-heading">{t.education.certifications_section}</h2>
+      <div class="timeline">
+        {formacionData.certifications.map((entry) => (
+          <div class="timeline-entry timeline-entry-compact">
+            <div class="timeline-date"><span class="date-mono">{entry.date}</span></div>
+            <div class="timeline-line" aria-hidden="true"><div class="timeline-dot"></div></div>
+            <div class="timeline-content">
+              <h3 class="entry-title">{entry.title}</h3>
+              <p class="entry-institution">{entry.institution}</p>
+              {entry.description && <p class="entry-desc-simple">{entry.description}</p>}
+            </div>
+          </div>
+        ))}
+      </div>
+      <h2 class="section-heading">{t.education.courses_section}</h2>
+      <div class="timeline">
+        {formacionData.courses.map((entry) => (
+          <div class="timeline-entry timeline-entry-compact">
+            <div class="timeline-date"><span class="date-mono">{entry.date}</span></div>
+            <div class="timeline-line" aria-hidden="true"><div class="timeline-dot"></div></div>
+            <div class="timeline-content">
+              <h3 class="entry-title">{entry.title}</h3>
+              <p class="entry-institution">{entry.institution}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .section { padding: var(--space-2xl) 0; } .page-title { margin-bottom: var(--space-2xl); }
+  .section-heading { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--font-semibold); color: var(--text); margin-bottom: var(--space-lg); margin-top: var(--space-xl); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--border); }
+  .section-heading:first-of-type { margin-top: 0; }
+  .timeline { margin-bottom: var(--space-md); }
+  .timeline-entry { display: grid; grid-template-columns: 120px 1fr; gap: 0; position: relative; padding-bottom: var(--space-lg); }
+  .timeline-entry:last-child { padding-bottom: 0; } .timeline-entry-compact { padding-bottom: var(--space-md); }
+  .timeline-date { padding-right: var(--space-md); text-align: right; }
+  .date-mono { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); line-height: 1.6; display: block; }
+  .status-badge { display: inline-block; margin-top: 4px; padding: 1px 6px; font-family: var(--font-mono); font-size: 10px; border-radius: var(--radius-sm); }
+  .status-en-curso { color: var(--accent-green); background-color: var(--accent-green-bg); }
+  .status-no-terminado { color: var(--text-muted); background-color: color-mix(in srgb, var(--text) 8%, transparent); }
+  .timeline-line { position: relative; width: 1px; background-color: var(--border); margin: 0 var(--space-sm); }
+  .timeline-dot { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); width: 8px; height: 8px; border-radius: 50%; background-color: var(--border); }
+  .timeline-content { padding-left: var(--space-md); }
+  .entry-title { font-family: var(--font-display); font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--text); margin: 0 0 2px; }
+  .entry-institution { font-size: var(--text-sm); color: var(--text-muted); margin: 0 0 var(--space-xs); }
+  .entry-desc-simple { font-size: var(--text-sm); color: var(--text-muted); margin: var(--space-xs) 0 0; }
+  .entry-details { margin-top: var(--space-xs); }
+  .entry-summary { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); list-style: none; user-select: none; transition: color var(--transition-fast); }
+  .entry-summary:hover { color: var(--accent-blue); } .entry-summary::-webkit-details-marker { display: none; }
+  .summary-icon { font-size: 10px; transition: transform var(--transition-fast); }
+  .entry-details[open] .summary-icon { transform: rotate(180deg); }
+  .entry-description { margin-top: var(--space-sm); padding: var(--space-md); background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); font-size: var(--text-sm); color: var(--text-muted); line-height: 1.7; }
+  .entry-description p { margin: 0 0 var(--space-sm); } .entry-description p:last-child { margin-bottom: 0; }
+  @media (max-width: 640px) { .timeline-entry { grid-template-columns: 1fr; } .timeline-date { text-align: left; padding-right: 0; padding-bottom: var(--space-xs); } .timeline-line { display: none; } .timeline-content { padding-left: 0; } }
+</style>

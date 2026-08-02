@@ -1,0 +1,162 @@
+---
+/**
+ * sobre-mi.astro — Página Sobre mí (ES).
+ * Estructura: foto profesional + texto narrativo a dos columnas + stack tecnológico.
+ * Los párrafos están pendientes de redactar por el usuario.
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getDictionary, getTranslatedPath, LANGUAGES, type Locale } from "@i18n/utils";
+
+const locale: Locale = "es";
+const t = getDictionary(locale);
+const path = "/sobre-mi";
+
+const alternateLinks = LANGUAGES.map((lang) => ({
+  lang: lang.code,
+  href: new URL(getTranslatedPath(path, lang.code), Astro.site).href,
+}));
+
+const techs = t.about.technologies;
+---
+
+<BaseLayout
+  title={`${t.about.title} — ${t.site.title}`}
+  description={t.site.description}
+  locale={locale}
+  canonicalURL={new URL(path, Astro.site).href}
+  alternateLinks={alternateLinks}
+>
+  <section class="about-section">
+    <div class="container-site">
+      <h1 class="page-title">{t.about.title}</h1>
+
+      <div class="about-grid">
+        <!-- Foto profesional (columna izquierda) -->
+        <div class="about-photo-col">
+          <div class="about-photo-placeholder" aria-label={t.about.photoAlt}>
+            <span class="photo-placeholder-text">[IMAGEN PENDIENTE]</span>
+          </div>
+        </div>
+
+        <!-- Texto narrativo (columna derecha) -->
+        <div class="about-text-col">
+          <p class="about-paragraph">[TEXTO PENDIENTE: {t.about.bio_paragraph_1}]</p>
+          <p class="about-paragraph">[TEXTO PENDIENTE: {t.about.bio_paragraph_2}]</p>
+          <p class="about-paragraph">[TEXTO PENDIENTE: {t.about.bio_paragraph_3}]</p>
+          <p class="about-paragraph">[TEXTO PENDIENTE: {t.about.bio_paragraph_4}]</p>
+        </div>
+      </div>
+
+      <!-- Stack tecnológico -->
+      <div class="tech-stack">
+        <h2 class="tech-stack-title">{t.about.tech_stack_title}</h2>
+        <div class="tech-tags">
+          {techs.map((tech: string) => (
+            <span class="tech-tag">{tech}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-section {
+    padding: var(--space-2xl) 0;
+  }
+
+  .page-title {
+    margin-bottom: var(--space-xl);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  /* Columna de la foto */
+  .about-photo-col {
+    display: flex;
+    justify-content: center;
+  }
+
+  .about-photo-placeholder {
+    width: 240px;
+    height: 240px;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--surface);
+  }
+
+  .photo-placeholder-text {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  /* Columna del texto */
+  .about-text-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .about-paragraph {
+    color: var(--text-muted);
+    font-size: var(--text-base);
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  /* Stack tecnológico */
+  .tech-stack {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border);
+  }
+
+  .tech-stack-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    color: var(--text);
+    margin-bottom: var(--space-md);
+  }
+
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .tech-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition-fast),
+                color var(--transition-fast);
+  }
+
+  .tech-tag:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+  }
+
+  /* Responsive: 2 columnas en escritorio */
+  @media (min-width: 768px) {
+    .about-grid {
+      grid-template-columns: 280px 1fr;
+      gap: var(--space-xl);
+    }
+  }
+</style>

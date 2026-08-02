@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Data Quality Framework con Great Expectations",
+    "description": "Definición de reglas de expectativas para validar integridad de esquemas, tasas de nulos y restricciones de valor en múltiples datasets siguiendo arquitectura medallón. Orquestación de ejecuciones de validación dentro del ciclo de vida de pipelines. Diseño de tabla incremental para datos agregados de calidad que permite comparar versiones históricas y detectar anomalías.",
+    "tags": ["Python", "Great Expectations", "ETL", "Medallion Architecture"],
+    "accent": "blue",
+    "repo": "[TEXTO PENDIENTE: URL repositorio]",
+    "demo": null
+  },
+  {
+    "title": "Criptografía en la Transición a un Futuro Post-Cuántico",
+    "description": "Investigación en profundidad sobre las vulnerabilidades de los estándares de cifrado actuales frente a ataques de computación cuántica, con revisión de los candidatos a criptografía post-cuántica del NIST. Conexión entre investigación académica y aplicación práctica, con recomendaciones para organizaciones que planifican transiciones criptográficas.",
+    "tags": ["Criptografía", "Computación Cuántica", "NIST", "Ciberseguridad"],
+    "accent": "green",
+    "repo": "[TEXTO PENDIENTE: URL repositorio]",
+    "demo": null
+  }
+]

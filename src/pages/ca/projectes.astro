@@ -1,0 +1,45 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getDictionary, getTranslatedPath, LANGUAGES, type Locale } from "@i18n/utils";
+import proyectosData from "@data/proyectos/es.json";
+
+const locale: Locale = "ca";
+const t = getDictionary(locale);
+const path = "/ca/projectes";
+const alternateLinks = LANGUAGES.map((lang) => ({ lang: lang.code, href: new URL(getTranslatedPath(path, lang.code), Astro.site).href }));
+---
+
+<BaseLayout title={`${t.projects.title} — ${t.site.title}`} description={t.site.description} locale={locale} canonicalURL={new URL(path, Astro.site).href} alternateLinks={alternateLinks}>
+  <section class="section"><div class="container-site">
+    <h1 class="page-title">{t.projects.title}</h1>
+    <div class="projects-grid">
+      {proyectosData.map((project) => (<article class={`project-card card-accent-${project.accent}`}>
+        <h2 class="project-title">{project.title}</h2>
+        <div class="project-tags">{project.tags.map((tag: string) => (<span class={`tag tag-accent-${project.accent}`}>{tag}</span>))}</div>
+        <details class="project-details"><summary class="project-summary"><span class="summary-text">{t.projects.view_repo}</span><span class="summary-icon" aria-hidden="true">▾</span></summary>
+          <div class="project-description"><p>{project.description}</p>
+            <div class="project-links">
+              {project.repo && <a href={project.repo} class="project-link" target="_blank" rel="noopener noreferrer">{t.projects.view_repo} ↗</a>}
+              {project.demo && <a href={project.demo} class="project-link" target="_blank" rel="noopener noreferrer">{t.projects.view_demo} ↗</a>}
+            </div></div></details>
+      </article>))}
+    </div>
+  </div></section>
+</BaseLayout>
+<style>
+  .section { padding: var(--space-2xl) 0; } .page-title { margin-bottom: var(--space-2xl); }
+  .projects-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-md); }
+  .project-card { padding: var(--space-lg); border: 1px solid var(--border); border-radius: var(--radius-lg); background-color: var(--surface); position: relative; overflow: hidden; }
+  .project-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .card-accent-blue::before { background: var(--accent-blue); } .card-accent-green::before { background: var(--accent-green); } .card-accent-purple::before { background: var(--accent-purple); }
+  .project-title { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--font-semibold); color: var(--text); margin: 0 0 var(--space-sm); }
+  .project-tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-sm); }
+  .tag { display: inline-block; padding: 2px 8px; font-family: var(--font-mono); font-size: var(--text-xs); border-radius: var(--radius-sm); }
+  .tag-accent-blue { color: var(--accent-blue); background-color: var(--accent-blue-bg); } .tag-accent-green { color: var(--accent-green); background-color: var(--accent-green-bg); } .tag-accent-purple { color: var(--accent-purple); background-color: var(--accent-purple-bg); }
+  .project-details { margin-top: var(--space-xs); } .project-summary { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); list-style: none; user-select: none; transition: color var(--transition-fast); }
+  .project-summary:hover { color: var(--accent-blue); } .project-summary::-webkit-details-marker { display: none; } .summary-icon { font-size: 10px; transition: transform var(--transition-fast); } .project-details[open] .summary-icon { transform: rotate(180deg); }
+  .project-description { margin-top: var(--space-sm); padding: var(--space-md); background-color: color-mix(in srgb, var(--surface) 50%, var(--bg)); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .project-description p { font-size: var(--text-sm); color: var(--text-muted); line-height: 1.7; margin: 0 0 var(--space-sm); }
+  .project-links { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-sm); } .project-link { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent-blue); text-decoration: none; } .project-link:hover { text-decoration: underline; }
+  @media (min-width: 640px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>

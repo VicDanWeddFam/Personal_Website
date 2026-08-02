@@ -1,32 +1,62 @@
 [
   {
-    "role": "[TEXTO PENDIENTE: cargo profesional]",
-    "company": "[TEXTO PENDIENTE: empresa/organización]",
-    "startDate": "[TEXTO PENDIENTE: fecha inicio, ej: 2024]",
-    "endDate": "[TEXTO PENDIENTE: fecha fin o 'Actualidad']",
-    "description": "[TEXTO PENDIENTE: descripción detallada de responsabilidades y logros. Se mostrará desplegable en acordeón.]",
+    "role": "Data Engineer",
+    "company": "Logicalis",
+    "startDate": "Junio 2026",
+    "endDate": "Actualidad",
+    "description": "Validación y optimización de procesos ETL en Databricks en un proceso de migración desde SSIS. Monitorización de las cargas de datos a nivel global del cliente. Servicios de guardia para la resolución de incidencias durante los procesos de carga de datos a nivel global del cliente.",
     "category": "profesional",
-    "tags": ["[TEXTO PENDIENTE: Python]", "[TEXTO PENDIENTE: Spark]"],
+    "tags": ["Databricks", "ETL", "SSIS", "Azure"],
     "accent": "blue"
   },
   {
-    "role": "[TEXTO PENDIENTE: segundo cargo profesional]",
-    "company": "[TEXTO PENDIENTE: empresa]",
-    "startDate": "[TEXTO PENDIENTE: 2022]",
-    "endDate": "[TEXTO PENDIENTE: 2024]",
-    "description": "[TEXTO PENDIENTE: descripción detallada.]",
+    "role": "Data Engineer & BI Analyst",
+    "company": "SDG Group",
+    "startDate": "Junio 2025",
+    "endDate": "Junio 2026",
+    "description": "Desarrollo de transformaciones complejas en DBT con filtrado configurable, permitiendo a usuarios de negocio controlar el procesamiento regional de datos mediante archivos configurables.\n\nConstrucción de pipelines en Azure Data Factory para monitorizar cargas mensuales de archivos y activar alertas automatizadas por email.\n\nCreación de un informe de ventas en Power BI de más de 25 páginas con refresco diario, análisis de forecasting y reporting multirregional.\n\nLiderazgo del despliegue regional de un proyecto Sell-In, gestionando reuniones con stakeholders y seguimiento del desarrollo.\n\nCoordinación de stakeholders internacionales para definir criterios de clasificación de transporte para analítica de emisiones de carbono.\n\nCoordinación de revisiones de pull requests y despliegues en Azure DevOps en 6 repositorios y múltiples entornos de Databricks/ADF.",
     "category": "profesional",
-    "tags": ["[TEXTO PENDIENTE: SQL]", "[TEXTO PENDIENTE: Power BI]"],
+    "tags": ["DBT", "Azure Data Factory", "Power BI", "Databricks", "Azure DevOps"],
     "accent": "blue"
   },
   {
-    "role": "Intérprete de Percusión",
-    "company": "[TEXTO PENDIENTE: orquesta/conservatorio/agrupación]",
-    "startDate": "[TEXTO PENDIENTE: 2020]",
-    "endDate": "[TEXTO PENDIENTE: 2023]",
-    "description": "[TEXTO PENDIENTE: descripción de la actividad musical, repertorio, contexto.]",
+    "role": "Expert QA",
+    "company": "Outlier (Media jornada)",
+    "startDate": "Marzo 2025",
+    "endDate": "Junio 2025",
+    "description": "Control de calidad en tareas de ciencia de datos y matemáticas para garantizar precisión y alineación con los objetivos. Feedback claro y procesable a colaboradores internacionales, con recomendaciones de mejoras para aumentar el impacto.",
+    "category": "profesional",
+    "tags": ["Data Science", "QA", "Matemáticas"],
+    "accent": "blue"
+  },
+  {
+    "role": "IT Project Security Coordinator (Prácticas)",
+    "company": "Daroma Innovation (Media jornada)",
+    "startDate": "Enero 2025",
+    "endDate": "Abril 2025",
+    "description": "Definición y documentación de directrices de seguridad y privacidad para cumplimiento con GDPR e ISO 27001. Diseño de la implementación de cifrado para proteger datos de clientes y registros confidenciales de conversaciones de IA. Realización de evaluaciones de riesgos de seguridad para dos proyectos de IA.",
+    "category": "profesional",
+    "tags": ["GDPR", "ISO 27001", "Cifrado", "Seguridad IA"],
+    "accent": "green"
+  },
+  {
+    "role": "Instructor de Percusión",
+    "company": "Escuelas de música municipales y conservatorios — Candelaria, Xeraco, Picanya, Gandia, Almussafes, El Paso",
+    "startDate": "Septiembre 2018",
+    "endDate": "Junio 2024",
+    "description": "Docencia de percusión en escuelas de música municipales y conservatorios de seis localidades. Formación de alumnado de diversos niveles, desde iniciación hasta preparación para pruebas de acceso a enseñanzas profesionales.",
     "category": "musical",
-    "tags": ["Percusión", "[TEXTO PENDIENTE: Música clásica/contemporánea]"],
+    "tags": ["Percusión", "Docencia musical"],
+    "accent": "purple"
+  },
+  {
+    "role": "Percussionista Freelance",
+    "company": "Orquesta Sinfónica de Tenerife, Orquesta Sinfónica del Atlántico, Orquesta Sinfónica de Ávila y otras formaciones",
+    "startDate": "Septiembre 2016",
+    "endDate": "Junio 2020",
+    "description": "Colaboración como percusionista en proyectos y programas de orquestas sinfónicas profesionales. Interpretación de repertorio sinfónico, ópera y música contemporánea en diversas temporadas y festivales.",
+    "category": "musical",
+    "tags": ["Percusión", "Interpretación"],
     "accent": "purple"
   }
 ]
